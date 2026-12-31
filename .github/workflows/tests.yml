@@ -1,0 +1,24 @@
+name: tests
+
+on: push
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      # 1. Copy the code onto the robot's computer
+      - uses: actions/checkout@v6
+
+      # 2. Install the same Python version as the laptop
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.14"
+
+      # 3. Install everything on the shopping list
+      - run: pip install -r requirements.txt
+
+      # 4. Run the tests
+      - run: pytest
